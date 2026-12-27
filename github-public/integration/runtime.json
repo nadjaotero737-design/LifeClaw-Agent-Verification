@@ -1,0 +1,11 @@
+{
+  "name": "lifeclaw-runtime",
+  "version": "1.3.0",
+  "private": true,
+  "allowScripts": {
+    "openclaw": true
+  },
+  "dependencies": {
+    "openclaw": "2026.12.17"
+  }
+}

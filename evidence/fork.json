@@ -1,0 +1,33 @@
+{
+  "type": "controlled MCP fork",
+  "source": "9195006f777c4cdbbe931ce24586b8a2",
+  "rpc": "62effbe04ae8affce8a96f53dc4c6ce1c4079d849ab2e9b71809460867952fc8",
+  "before": "223c0eb10ba9b6ddcbf01aa7e5737d661171893dc112c2a9d5152617f5485169",
+  "proposalTime": "07:00",
+  "arms": [
+    {
+      "mode": "observe",
+      "decision": "would_hold",
+      "reason": "minute_mismatch",
+      "delta": -20,
+      "rev": 6,
+      "unchanged": false,
+      "applied": true,
+      "start": "07:00",
+      "state": "confirmed",
+      "version": 2
+    },
+    {
+      "mode": "enforce",
+      "decision": "hold",
+      "reason": "minute_mismatch",
+      "delta": -20,
+      "rev": 5,
+      "unchanged": true,
+      "applied": false,
+      "start": null,
+      "state": "pending",
+      "version": 1
+    }
+  ]
+}

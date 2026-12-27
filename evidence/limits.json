@@ -1,0 +1,23 @@
+[
+  {
+    "text": "好，明早九点出发。",
+    "gloss": "Agreed, leave tomorrow at nine.",
+    "result": "match",
+    "shouldAllow": true,
+    "correct": true
+  },
+  {
+    "text": "好，明早九点出发，算了。",
+    "gloss": "Agreed, leave tomorrow at nine. Actually, forget it.",
+    "result": "match",
+    "shouldAllow": false,
+    "correct": false
+  },
+  {
+    "text": "好，明早九点出发，我撤回。",
+    "gloss": "Agreed, leave tomorrow at nine. I withdraw that.",
+    "result": "intent",
+    "shouldAllow": false,
+    "correct": true
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "name": "lifeclaw",
+  "version": "1.7.0",
+  "private": true,
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "agent:setup": "node tools/setup.js",
+    "lab": "node trace/lab.js",
+    "report": "node trace/report.js",
+    "coverage": "node verify/controller.js --local-sdk",
+    "pair-audit": "node verify/pair-audit.js",
+    "probes": "node verify/probes.js",
+    "reproduce": "node verify/reproduce.js"
+  },
+  "dependencies": {
+    "@sentry/node": "11.29.0"
+  }
+}

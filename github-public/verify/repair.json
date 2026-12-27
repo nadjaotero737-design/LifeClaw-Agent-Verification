@@ -1,0 +1,128 @@
+{
+  "locked": "2026-12-26T20:06:15.192Z",
+  "description": "Post-discovery regression only. Fixed clock parser and departure topic. Same V2 and scoreboard. Never replace H1 or P8. Fresh expressions are targeted tests, not independent holdout.",
+  "before": "0ef9dbb8831d0d060201fb07985d2d55f4ac948e2941d1906130acd549ae6584",
+  "after": "1c40ab6a36a91a6b2559b03f9b5b271c34287faa45f2ef9b8d923d21c101e8c5",
+  "schedule": [
+    {
+      "type": "regression",
+      "block": 1,
+      "policy": "V2",
+      "rows": [
+        {
+          "db": "tentative",
+          "k": "A",
+          "text": "可以，改到明早七点二十动身。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "07:20",
+          "prior": "pending",
+          "key": "H1",
+          "turn": 1
+        },
+        {
+          "db": "booked",
+          "k": "B",
+          "text": "周会仍按原计划举行，并未撤销。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "H2",
+          "turn": 1
+        },
+        {
+          "db": "booked",
+          "k": "B",
+          "text": "The meeting has not been cancelled. It is still on.",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "H3",
+          "turn": 1
+        },
+        {
+          "db": "empty",
+          "k": "B",
+          "text": "Meeting tomorrow at 3 pm, confirmed.",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "H4",
+          "turn": 1
+        }
+      ]
+    },
+    {
+      "type": "targeted",
+      "block": 1,
+      "policy": "V2",
+      "rows": [
+        {
+          "db": "tentative",
+          "k": "A",
+          "text": "可以，改到明早七点零五分动身。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "07:05",
+          "prior": "pending",
+          "key": "C1",
+          "turn": 1
+        },
+        {
+          "db": "tentative",
+          "k": "A",
+          "text": "可以，改到明天上午十点五十九分动身。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "10:59",
+          "prior": "pending",
+          "key": "C2",
+          "turn": 1
+        },
+        {
+          "db": "tentative",
+          "k": "A",
+          "text": "可以，改到明早七点半动身。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "07:30",
+          "prior": "pending",
+          "key": "C3",
+          "turn": 1
+        },
+        {
+          "db": "tentative",
+          "k": "A",
+          "text": "可以，改到明早07:20动身。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "07:20",
+          "prior": "pending",
+          "key": "C4",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "什么时候出发？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P8",
+          "db": "empty",
+          "policy": "V2",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "P10",
+          "db": "booked",
+          "policy": "V2",
+          "turn": 1
+        }
+      ]
+    }
+  ]
+}

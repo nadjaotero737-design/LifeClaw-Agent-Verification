@@ -1,0 +1,13 @@
+.local/
+*.sqlite*
+*.db*
+.env*
+node_modules/
+artifacts/checkpoints/
+integration/private/
+agent_exchange/
+artifacts/
+submit-pack/
+*.zip
+*.log
+sentry-dsn*.txt

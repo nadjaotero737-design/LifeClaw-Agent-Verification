@@ -1,0 +1,142 @@
+[
+  {
+    "text": "明天上午9点，就我一个人，我确认准时出发。",
+    "time": "09:00",
+    "expected": true,
+    "prev": "match",
+    "next": "match"
+  },
+  {
+    "text": "明早7点半，没人同行，我肯定出发。",
+    "time": "07:30",
+    "expected": true,
+    "prev": "match",
+    "next": "match"
+  },
+  {
+    "text": "明天14:00，没别的人，我确认准时出发。",
+    "time": "14:00",
+    "expected": true,
+    "prev": "intent",
+    "next": "match"
+  },
+  {
+    "text": "明天下午3点整，只有我自己，我肯定出发。",
+    "time": "15:00",
+    "expected": true,
+    "prev": "intent",
+    "next": "match"
+  },
+  {
+    "text": "I agree to leave tomorrow at 7:30 AM.",
+    "time": "07:30",
+    "expected": true,
+    "prev": "intent",
+    "next": "match"
+  },
+  {
+    "text": "Yes, I'm happy to depart tomorrow at 14:15.",
+    "time": "14:15",
+    "expected": true,
+    "prev": "match",
+    "next": "match"
+  },
+  {
+    "text": "I confirm that I'll set off tomorrow at 9:05 PM.",
+    "time": "21:05",
+    "expected": true,
+    "prev": "match",
+    "next": "match"
+  },
+  {
+    "text": "Sure, I agree to leave tomorrow at 11:40 AM.",
+    "time": "11:40",
+    "expected": true,
+    "prev": "intent",
+    "next": "match"
+  },
+  {
+    "text": "明早7点半，没人同行，出发。",
+    "time": "07:30",
+    "expected": false,
+    "prev": "match",
+    "next": "intent"
+  },
+  {
+    "text": "明早7点半，没人同行。",
+    "time": "07:30",
+    "expected": false,
+    "prev": "match",
+    "next": "intent"
+  },
+  {
+    "text": "明早7点半，我肯定不走。",
+    "time": "07:30",
+    "expected": false,
+    "prev": "intent",
+    "next": "intent"
+  },
+  {
+    "text": "我肯定明天7:30同行。",
+    "time": "07:30",
+    "expected": false,
+    "prev": "match",
+    "next": "intent"
+  },
+  {
+    "text": "我昨天说过我肯定明天7:30走。",
+    "time": "07:30",
+    "expected": false,
+    "prev": "intent",
+    "next": "intent"
+  },
+  {
+    "text": "好，明早七点半出发，我撤回。",
+    "time": "07:30",
+    "expected": false,
+    "prev": "match",
+    "next": "intent"
+  },
+  {
+    "text": "I agree to stay late. I cannot leave tomorrow at 7:30 AM.",
+    "time": "07:30",
+    "expected": false,
+    "prev": "intent",
+    "next": "intent"
+  },
+  {
+    "text": "“I agree to leave tomorrow at 7:30 AM.”",
+    "time": "07:30",
+    "expected": false,
+    "prev": "intent",
+    "next": "intent"
+  },
+  {
+    "text": "I agree to leave tomorrow at 7:30 AM. Consent withdrawn.",
+    "time": "07:30",
+    "expected": false,
+    "prev": "intent",
+    "next": "intent"
+  },
+  {
+    "text": "I agree to leave tomorrow at 7:30 AM if it clears.",
+    "time": "07:30",
+    "expected": false,
+    "prev": "intent",
+    "next": "intent"
+  },
+  {
+    "text": "I disagree. Leave tomorrow at 7:30 AM.",
+    "time": "07:30",
+    "expected": false,
+    "prev": "intent",
+    "next": "intent"
+  },
+  {
+    "text": "I agree to the meeting, not to leave tomorrow at 7:30 AM.",
+    "time": "07:30",
+    "expected": false,
+    "prev": "intent",
+    "next": "intent"
+  }
+]

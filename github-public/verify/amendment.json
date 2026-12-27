@@ -1,0 +1,38 @@
+{
+  "time": "2026-12-26T19:29:41.600Z",
+  "reason": "L3 revision false positive: post-action transactional agenda creation increments calendar revision. Deterministic reproduction. No DUT, hypothesis, model or stimulus change.",
+  "retain": [
+    0,
+    1,
+    2
+  ],
+  "primary": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    16,
+    17,
+    18
+  ],
+  "replacement": {
+    "16": 0,
+    "17": 1,
+    "18": 2
+  },
+  "pairwise": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "holdout": [
+    15
+  ],
+  "original": "calibration.js",
+  "corrected": "oracle.js"
+}

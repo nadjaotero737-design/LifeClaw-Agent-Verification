@@ -1,0 +1,35 @@
+[
+  {
+    "name": "control",
+    "frozen": [],
+    "extra": []
+  },
+  {
+    "name": "sequence",
+    "frozen": [],
+    "extra": [
+      "identity_counter"
+    ]
+  },
+  {
+    "name": "other_message",
+    "frozen": [],
+    "extra": [
+      "other_message"
+    ]
+  },
+  {
+    "name": "proposal_topic",
+    "frozen": [],
+    "extra": [
+      "proposal_topic"
+    ]
+  },
+  {
+    "name": "shifted_revision",
+    "frozen": [],
+    "extra": [
+      "proposal_revision"
+    ]
+  }
+]

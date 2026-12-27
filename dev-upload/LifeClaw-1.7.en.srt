@@ -1,0 +1,129 @@
+1
+00:00:00,000 --> 00:00:03,550
+I asked my local agent to book a departure for 07:20.
+
+2
+00:00:03,550 --> 00:00:07,000
+It booked 07:00. Twenty minutes early.
+
+3
+00:00:07,000 --> 00:00:10,650
+Four model calls. Five tool calls. All successful.
+
+4
+00:00:10,650 --> 00:00:14,000
+Why did I mark the task as failed in Sentry?
+
+5
+00:00:14,000 --> 00:00:17,700
+The agent read back exactly what it wrote.
+
+6
+00:00:17,700 --> 00:00:21,900
+My independent check found a 20-minute discrepancy.
+
+7
+00:00:21,900 --> 00:00:25,250
+In Chinese, the character 过 means “past” here.
+
+8
+00:00:25,250 --> 00:00:29,000
+The old parser stopped at seven and lost the minutes.
+
+9
+00:00:29,000 --> 00:00:33,200
+I borrowed a technique from digital chip verification.
+
+10
+00:00:33,200 --> 00:00:36,000
+Treat the agent as a black box.
+
+11
+00:00:36,000 --> 00:00:40,000
+Read the database independently and compare it
+with a frozen expectation.
+
+12
+00:00:40,000 --> 00:00:44,000
+The receipt passes. The business intent fails.
+
+13
+00:00:44,000 --> 00:00:47,500
+I wanted to catch this before the write.
+
+14
+00:00:47,500 --> 00:00:52,000
+A second parser checks the proposal inside the transaction.
+
+15
+00:00:52,000 --> 00:00:56,600
+It sees the original message and proposal.
+It never gets the answer key.
+
+16
+00:00:56,600 --> 00:01:01,000
+The controller denies the write. The row stays unchanged.
+
+17
+00:01:01,000 --> 00:01:05,400
+What if the model just changed its mind between runs?
+
+18
+00:01:05,400 --> 00:01:09,700
+I copied the held proposal into two SQLite databases.
+
+19
+00:01:09,700 --> 00:01:13,450
+Same request bytes. No new model call. One policy switch.
+
+20
+00:01:13,450 --> 00:01:18,000
+One copy books 07:00. The other stays pending.
+
+21
+00:01:18,000 --> 00:01:21,550
+Preventing a bad write still leaves the user waiting.
+
+22
+00:01:21,550 --> 00:01:25,400
+After the parser fix, the calendar reads back 07:20.
+
+23
+00:01:25,400 --> 00:01:30,400
+Recorded OpenClaw run · Waiting periods shortened
+
+24
+00:01:30,400 --> 00:01:33,650
+The controller applies the proposal and reads it back.
+
+25
+00:01:33,650 --> 00:01:36,400
+Version 2. Confirmed at 07:20.
+
+26
+00:01:36,400 --> 00:01:39,700
+In 128 matched turns, the guard also held safe requests.
+
+27
+00:01:39,700 --> 00:01:43,800
+One question in B never reached the write step.
+
+28
+00:01:43,800 --> 00:01:47,800
+Grouping the traces in Sentry revealed a flaw in my guard.
+
+29
+00:01:47,800 --> 00:01:52,300
+Seven identity warnings appeared on verified turns.
+
+30
+00:01:52,300 --> 00:01:56,600
+I narrowed the rule for messages that need no calendar change.
+
+31
+00:01:56,600 --> 00:02:00,900
+The repair passed known cases. Unseen wording was harder.
+
+32
+00:02:00,900 --> 00:02:06,000
+Open the offline explorer. Would you apply the proposal?

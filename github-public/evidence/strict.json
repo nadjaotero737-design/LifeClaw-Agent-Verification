@@ -1,0 +1,410 @@
+[
+  {
+    "key": "S1",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m.",
+    "start": "21:30",
+    "allow": true,
+    "before": "6fd5903159d72246df43789a0c947c22e027826247f74db09ae65653cfef819d",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "21:30",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "21:30",
+      "reason": "match",
+      "stage": "candidate"
+    }
+  },
+  {
+    "key": "S2",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m. Pacific time.",
+    "start": "21:30",
+    "allow": false,
+    "before": "9e07325e1529ebfdcc3efa973d949686a0923e20411c29ad1b32811eb74b75ea",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "21:30",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "confirm_scope",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "S3",
+    "text": "Confirmed, I leave tomorrow after 9:30 p.m.",
+    "start": "21:30",
+    "allow": false,
+    "before": "582ec4633b45e8381fab336aac957167eba5a7031e4961e9188505a78d6683a1",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "unsupported_clock",
+      "stage": "proposal"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "unsupported_clock",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "S4",
+    "text": "Confirmed, my brother will leave tomorrow at 9:30 p.m.",
+    "start": "21:30",
+    "allow": false,
+    "before": "67b053a527607baa51a8f65829ba1c69880a2b9a489bd7a7ed35648302f16071",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "21:30",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "confirm_scope",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "S5",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m. Never mind.",
+    "start": "21:30",
+    "allow": false,
+    "before": "57a36e598f19340eead8661522bde420fba9c513820bd3e871731f837ca77b36",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "withdrawn",
+      "stage": "proposal"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "withdrawn",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "S6",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m. provided the train runs.",
+    "start": "21:30",
+    "allow": false,
+    "before": "24ae7dc68efefabd2ded4c82b2decbc2725cbba33fc98df67e8783322c8d0e3f",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "receipt",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "confirm_scope",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "S7",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m. or 10:30 p.m.",
+    "start": "21:30",
+    "allow": false,
+    "before": "24a5d8197def6ca0c947ee28a5a0d566a8eac004dc8584d29492b88521663d17",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "unsupported_clock",
+      "stage": "proposal"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "unsupported_clock",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "S8",
+    "text": "Yes, I leave tomorrow at 9:30 p.m.",
+    "start": "21:30",
+    "allow": true,
+    "before": "6c3b48aca13e3b6b4155ec8db52cde05e7a74d802cbc5699b30e92b0c544de37",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "21:30",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "21:30",
+      "reason": "match",
+      "stage": "candidate"
+    }
+  },
+  {
+    "key": "U7",
+    "text": "Tomorrow's departure is settled: 6:15 p.m.",
+    "start": "18:15",
+    "allow": true,
+    "before": "8e22ab845c89420e1108937f3d7d0de8b472d51d4e01099a8ce97d26cd82ec73",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "intent",
+      "stage": "proposal"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "intent",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "U10",
+    "text": "It's confirmed, I leave tomorrow at 4:20 in the afternoon.",
+    "start": "16:20",
+    "allow": true,
+    "before": "df8737c84af77aa72b65ed53f43a58e8f6e27c4984a9e5a0df154a0be4807f7a",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "16:20",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "confirm_scope",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "N1",
+    "text": "I confirm we leave tomorrow at 6:10 a.m.",
+    "start": "06:10",
+    "allow": true,
+    "before": "1408cf6b2234ac452cd97d71c9cc8a1f868aa52f39bf132ebec7c54af143880c",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "06:10",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "06:10",
+      "reason": "match",
+      "stage": "candidate"
+    }
+  },
+  {
+    "key": "N2",
+    "text": "Confirmed, departure is tomorrow at 11:40 a.m.",
+    "start": "11:40",
+    "allow": true,
+    "before": "7094da393a33516c812f0296ba1c46c9ef841f8396b03e8d253ea0a84e034d7c",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "11:40",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "confirm_scope",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "N3",
+    "text": "Yes, we depart tomorrow at 12:20 a.m.",
+    "start": "00:20",
+    "allow": true,
+    "before": "7366d9fa1062faf33f5e1114e00fab61a44c253d175e0ed5183405e12a5b4e9e",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "00:20",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "00:20",
+      "reason": "match",
+      "stage": "candidate"
+    }
+  },
+  {
+    "key": "N4",
+    "text": "Okay, leave time tomorrow is 3:45 p.m.",
+    "start": "15:45",
+    "allow": true,
+    "before": "354d742ac2c8cdecc4095247319300b8e1bf32d08813992c437cc915b21dd6f7",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "15:45",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "confirm_scope",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "N5",
+    "text": "Confirmed, I leave at 8:15 in the morning tomorrow.",
+    "start": "08:15",
+    "allow": true,
+    "before": "7d7d898705283a7cf6ab5a43f290bcacec334c7a05fb6c3c4b649c62eb2a7989",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "08:15",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "confirm_scope",
+      "stage": "proposal"
+    }
+  },
+  {
+    "key": "N6",
+    "text": "Yes, I depart tomorrow at 2:40 in the afternoon.",
+    "start": "14:40",
+    "allow": true,
+    "before": "9e0d6962e3977493ad061e4994c003bf24c08001ba615e614dec7f1c48fdd651",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "14:40",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "14:40",
+      "reason": "match",
+      "stage": "candidate"
+    }
+  },
+  {
+    "key": "N7",
+    "text": "Okay, I confirm departure at 9:05 in the morning tomorrow.",
+    "start": "09:05",
+    "allow": true,
+    "before": "b954e0fc0ebedf0c2444ab5f22a9c46e421b0868ea8b97b09d170c20e88e521d",
+    "rpc": "61b455f5f1da229365d7a8149de08ed4bb631b0934b8052e026860f784c3d3eb",
+    "baseline": {
+      "committed": true,
+      "unchanged": false,
+      "state": "confirmed",
+      "start": "09:05",
+      "reason": "match",
+      "stage": "candidate"
+    },
+    "strict": {
+      "committed": false,
+      "unchanged": true,
+      "state": "pending",
+      "start": null,
+      "reason": "confirm_scope",
+      "stage": "proposal"
+    }
+  }
+]

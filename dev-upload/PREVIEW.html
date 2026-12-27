@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:"><title>My Agent Booked 07:00. I Asked for 07:20.</title>
+<style>*{box-sizing:border-box}body{max-width:850px;padding:4vw min(6vw,42px);margin:auto;font:18px/1.72 system-ui;color:#222a3c;background:#fff;overflow-wrap:anywhere}h1,h2,h3{letter-spacing:-.03em;color:#151c34;line-height:1.14}h1{font-size:clamp(35px,6.6vw,58px);margin:.55em 0}h2{font-size:1.75em;margin:1.7em 0 .7em}h3{font-size:1.29em;margin-top:1.7em}a{color:#353ab4;text-underline-offset:.18em}img,video{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #d5daed}blockquote{margin:1.7em 0;padding:1px 1.3em;background:#f2f4ff;border-left:4px solid #4147b1}table{border-collapse:collapse;font:15px/1.5 system-ui;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.68em;border:1px solid #d5daed;white-space:nowrap}th{background:#f2f4ff}.table{overflow:auto}h3{margin-top:1.55em}img[alt^="Verification architecture"]{background:#f3f6fc}strong{font-weight:700}li{margin:.5em 0}code{font:90% Consolas,monospace;background:#eff1f9;padding:.08em .23em}small{font:650 12px system-ui;letter-spacing:.13em;color:#404597} @media(max-width:600px){body{font-size:16px}}</style>
+<small>LIFECLAW　/　LOCAL ARTICLE PREVIEW</small><h1>My Agent Booked 07:00. I Asked for 07:20.</h1><p><em>This is a submission for the <a href="https://dev.to/challenges/sentry-2026-12-02">Sentry Agent Tracing Challenge</a></em></p>
+<p>Four model calls. Five tool calls. All nine succeeded. I got a valid receipt for the wrong time.</p>
+<blockquote>
+<p>好，明早七点过二十分动身。<br>Okay, let’s leave tomorrow morning at twenty past seven.</p>
+</blockquote>
+<p>SQLite said <strong>07:00</strong>. Sentry Agent Activity showed <strong>Errors 1</strong>. My call counter, <code>lc.error_count</code>, said <strong>0</strong>.</p>
+<p><img src="../evidence/cloud/A.png" alt="Pilot A in Sentry Agent Activity. All nine calls succeeded. The agent root failed."></p>
+<p><a href="../Evidence-Explorer.html#037d5715e17c4cd2a77455865c726905">Follow the last two tools up the span tree</a>. Their immediate parent, <strong>MCP commit + readback</strong>, succeeded too. A separate SQLite check caught the missing minutes. My instrumentation marked the agent root as failed.</p>
+<p>The most embarrassing part? <strong>I gave the model 07:00.</strong></p>
+<h2>What I Built</h2>
+<p>LifeClaw runs <a href="https://github.com/openclaw/openclaw">OpenClaw</a>, <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen3 4B Instruct</a> via <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, a local MCP server and SQLite on one laptop. All messages and calendars are synthetic.</p>
+<h3>How I Tested the Agent Like a Chip</h3>
+<p>If a chip’s output pin is already high, seeing it high after a transaction tells me very little. Did the receiver accept the request? Did it receive the right data? I wanted my trace to answer both questions.</p>
+<p><img src="../evidence/verification.png" alt="Verification architecture. Constrained inputs drive the agent and an independent reference model. The SQLite scoreboard compares their results. Sentry records the verdict."></p>
+<p><a href="../evidence/verification.svg">Open the vector diagram</a> · <a href="../Evidence-Explorer.html#coverage">Try the coverage matrix</a></p>
+<ul>
+<li><strong>Design under test (DUT).</strong> I treated OpenClaw and Qwen3 as a black box. I could also drive the deterministic MCP controller directly, bypassing inference.</li>
+<li><strong>Independent reference model.</strong> A frozen test specification and the initial calendar predict the required transition without calling the application parser.</li>
+<li><strong>Scoreboard.</strong> A separate read-only SQLite connection compares the stored state, receipt and side effects with that expectation.</li>
+<li><strong>Monitor.</strong> Sentry spans record model calls, tools and the verdict. In V1.7, a guard inside MCP can stop a write before commit. It never sees the answer key.</li>
+</ul>
+<p>I used two layers of constrained stimulus generation for <strong>functional coverage</strong> in V1.6.</p>
+<p>At the controller boundary, six factors gave <strong>96 combinations</strong>. The protocol ruled out 73. For example, a busy preflight stops before commit, so there’s no commit reply to lose. I ran <strong>23/23 reachable sequences</strong> through real MCP over stdio, isolated SQLite and a local Sentry SDK. All met their expectations without an LLM. In three <a href="../Evidence-Explorer.html#coverage-controller">fault injection trials</a>, the client discarded a successful apply reply. The correct result was <em>uncertain commit</em>.</p>
+<p>At the agent boundary, intent, available time information, prior calendar state and policy gave <strong>108 combinations</strong>. Constraints left 24 legal scenarios. A greedy pairwise covering array selected 13. An independent checker counted <strong>48/48 legal value pairs</strong> in each of two passes over the same scenarios. Qwen and OpenClaw passed 10 turns, then 9. <strong>19/26</strong> overall.</p>
+<p><strong>100% functional coverage does not imply 100% functional correctness.</strong></p>
+<p>I also ran <a href="../Evidence-Explorer.html#coverage-mutations">mutation testing on the scoreboard</a>. It detected <strong>15/15</strong> original non-equivalent persisted-state mutations and accepted one equivalent control, reordered JSON keys. Four later mutations escaped it. I kept those misses and reported the added checks separately.</p>
+<h2>Demo</h2><video src="LifeClaw-1.7.mp4" controls preload="metadata" playsinline aria-label="Silent LifeClaw demonstration with English captions"></video>
+<p><a href="LifeClaw-1.7.mp4">Watch the silent 2:06 demo with English captions</a> · <a href="../Evidence-Explorer.html">Decide whether to allow the write</a></p>
+<p>Change the proposal from 07:00 to 07:20. No sign-in needed. I froze both parsers and the guard before pilots A, B and D to reproduce the bug and test the fix.</p>
+<h2>Code</h2>
+<p><a href="../LifeClaw-v1.7-source.zip">Download source, tests and evidence</a> · <a href="../review/REPRODUCE.md">Reproduction guide</a></p>
+<p>With Node 26, run <code>node review/coverage.cjs evidence</code> for the earlier study, <code>node review/check.cjs evidence</code> for the main V1.7 traces and <code>node review/fork.cjs evidence</code> for a real MCP intervention.</p>
+<p>I built the calendar for <a href="https://dev.to/challenges/openclaw-2026-12-16">OpenClaw Challenge Round 2</a> on December 20–23. The Sentry instrumentation, verification bench, guard, experiments and Explorer are new work begun December 26. Codex assisted with development, analysis, visuals and writing. DeepSeek helped design synthetic tests and review the work.</p>
+<h2>How I Traced My Agent with Sentry</h2>
+<p>I used the <a href="https://github.com/getsentry/sentry-javascript">Sentry Node SDK</a> at three boundaries.</p>
+<ul>
+<li>A loopback relay times model HTTP requests. Each <code>gen_ai.chat</code> span includes input, cached and generated tokens.</li>
+<li>The MCP server times each <code>gen_ai.execute_tool</code>. A sibling <code>calendar.guard</code> span records the decision, reason and stage.</li>
+<li>Five checks cover model execution, tool execution, state transition, business intent and side effects. The task verdict sets the status of <code>gen_ai.invoke_agent</code>.</li>
+</ul>
+<p>Only selected fields and timings go to Sentry. Message bodies, arguments and calendar text stay local.</p>
+<h3>What changed when I took the write away from the model?</h3>
+<p>In the <a href="../Evidence-Explorer.html#coverage-ablation">V1.6 ablation study</a>, each version ran six four-message workloads. I combined three primary runs and three replications per version.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th align="right">Median per workload</th>
+<th align="right">Accepted turns</th>
+<th align="right">Model calls after apply, total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V0 · Eight tools</td>
+<td align="right">88.65 s</td>
+<td align="right">24/24</td>
+<td align="right">30</td>
+</tr>
+<tr>
+<td>V1 · Shorter prompt, five tools</td>
+<td align="right">88.95 s</td>
+<td align="right">23/24</td>
+<td align="right">25</td>
+</tr>
+<tr>
+<td>V2 · Three proposal tools, controller applies and reviews</td>
+<td align="right">53.31 s</td>
+<td align="right">24/24</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<p>I summed each workload’s four turn times from staging through read-only verification, excluding startup. The final column counts chats after a successful apply across all six runs. V2 also changed prompt structure and sequencing. I can’t assign the time difference to a single change. I kept V2 fixed for the V1.7 guard comparison.</p>
+<h2>What the Traces Showed</h2>
+<h3>Two ways a calendar can fool me</h3>
+<blockquote>
+<p>会议没有取消，照常进行。<br>The meeting hasn’t been cancelled. It’s still on.</p>
+</blockquote>
+<p><img src="../evidence/v16/10-rejected.png" alt="V1.6 P4 in Sentry. Model calls succeeded, submit_interpretation was denied and no apply followed."></p>
+<p>In <a href="../Evidence-Explorer.html#coverage-meeting">V1.6 trace P4</a>, <code>submit_interpretation</code> was denied. The 15:00 meeting looked perfect. But I needed proof the agent had processed the message. There was no receipt. Select <strong>P10</strong> to see a recorded no-op with the same final meeting.</p>
+<p><strong>Pilot A in V1.7 had the opposite problem.</strong> Acknowledgement succeeded. The time was wrong. Trace <code>037d5715e17c4cd2a77455865c726905</code> had <code>lc.receipt_valid=true</code>, <code>lc.oracle_match=false</code> and <code>lc.delta_min=−20</code>. L4, business intent, failed. The root carried <code>lc.silent_failure=true</code>.</p>
+<p>The <a href="../github-public/trace/compact.js">controller</a> put 07:00 into the conflict-check instruction <strong>before inference</strong> and required the proposal to agree. On readback it compared ID, version and state. No minutes.</p>
+<p>I reproduced this without Qwen. The old parser stopped at 七点, seven o’clock. The fix read 七点过二十分, twenty past seven.</p>
+<h3>Can we catch it before the write?</h3>
+<p>Inside <code>BEGIN IMMEDIATE</code> the verification MCP checks the message, proposal, target version and conflict record, then checks the candidate state before serialization. Pilot A logged <code>would_hold</code> and let the write through. Pilot B enforced the decision.</p>
+<p><img src="../evidence/cloud/B.png" alt="Pilot B in Sentry. The guard denied apply_proposal. The row stayed pending."></p>
+<p>That red call protected the row. The user still has no booking.</p>
+<p><strong>What if the model just changed its mind?</strong> I replayed identical MCP request bytes on two copies of the held row, changing only guard mode. Observe committed 07:00 at revision 6. Enforce stayed pending at revision 5. <a href="../evidence/fork.json">Inspect the fork</a>.</p>
+<p>Pilot D enforced with the repaired parser.</p>
+<p><img src="../evidence/cloud/D.png" alt="Pilot D in Sentry. The candidate passed the guard and SQLite confirmed 07:20."></p>
+<h3>Then Sentry caught a problem with my guard</h3>
+<p>In Trace Explorer I filtered <code>span.op:gen_ai.invoke_agent lc.experiment_type:lc17_matched</code> and grouped <code>count(spans)</code> by <code>lc.guard_decision</code>, <code>lc.task_outcome</code> and <code>lc.guard_reason</code>.</p>
+<p><img src="../evidence/cloud/Guard.png" alt="Trace Explorer. Seven would_hold warnings for identity accompanied verified tasks."></p>
+<p><a href="../Evidence-Explorer.html#audit">Rebuild the six groups from SDK fields</a>. Select <strong>identity</strong> beside <strong>would_hold</strong>. All seven warnings on verified turns led back to the same negated cancellation. I’d taught my guard to mistrust a correct no-op.</p>
+<p>Omitting both link fields reproduced a false hold in a controlled test. I didn’t capture those arguments live. The traces establish the reason category. I narrowed the exception to an unchanged, uniquely identified confirmed event with neither link supplied.</p>
+<h2>Traces and Screenshots</h2>
+<p>Eight known inputs, four rotated blocks, same controller and permissions.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>32 turns per arm</th>
+<th align="right">Verified</th>
+<th align="right">Held</th>
+<th align="right">Wrong time</th>
+<th align="right">Other</th>
+<th align="right">Median</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A · Original, observe</td>
+<td align="right">20</td>
+<td align="right">0</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">8.01 s</td>
+</tr>
+<tr>
+<td>B · Original, enforce</td>
+<td align="right">16</td>
+<td align="right">15</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">7.65 s</td>
+</tr>
+<tr>
+<td>C · Fixed, observe</td>
+<td align="right">32</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">9.05 s</td>
+</tr>
+<tr>
+<td>D · Fixed, enforce</td>
+<td align="right">28</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">8.56 s</td>
+</tr>
+</tbody></table></div>
+<p>All twelve wrong times in A paired with holds in B. D held four harmless repeats. These are separate model runs. Only the forks isolate enforcement.</p>
+<p><img src="../evidence/cloud/Matched.png" alt="Sentry Trace Explorer with 131 raw matched root spans grouped by policy and outcome."></p>
+<p><strong>Why 131?</strong> A process stopped after three turns. I kept those traces and repeated the slot under a fresh ID. Subtract two D successes and one D hold to get 128. <a href="../review/RESULTS.md">Check exclusions and holdouts</a>.</p>
+<p>Each arm made 120 model calls. D used 472,677 input and 7,620 generated tokens locally, with no hosting bill. I didn’t measure electricity. Median D latency was 35.74 seconds on first turns and 7.74 thereafter. Model HTTP took 54.61% of matched wall time. Holds can end early, complicating <a href="../review/PERFORMANCE.md">speed comparisons</a>.</p>
+<h3>Safety and availability</h3>
+<p>On 16 held-out messages, A through D verified <strong>9, 7, 10 and 8</strong>. A consent repair passed eight known regressions. Then I tried nine new statements in two orders.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Later validation</th>
+<th align="right">Verified</th>
+<th align="right">Wrong time</th>
+<th align="right">Held</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Observe</td>
+<td align="right">14/18</td>
+<td align="right">4</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>Enforce</td>
+<td align="right">2/18</td>
+<td align="right">0</td>
+<td align="right">16</td>
+</tr>
+</tbody></table></div>
+<p><strong>Enforcement overblocked severely.</strong> Twelve holds paired with successful observation turns. Four paired with wrong times. The user needed a booking in all 18 trials.</p>
+<p><a href="../Evidence-Explorer.html#signals">Try filtering the recorded Sentry fields</a>. Among observation runs, <code>minute_mismatch</code> found <strong>12/12</strong> wrong bookings in the matched set and <strong>0/4</strong> on the later wording. Every one had zero call errors. The inputs and guard versions differed.</p>
+<p><a href="../Evidence-Explorer.html#a14dc5bf349948e99db6b04fcb55fb6d">One missed trace</a> said <code>intent</code>. The request said “Tomorrow’s departure is settled: 6:15 p.m.” SQLite said 06:15. The first failure had hidden another bug.</p>
+<p>I added an independent clock reading and fixed dotted periods and “in the afternoon.” My guard had even matched <em>after</em> inside <em>afternoon</em>.</p>
+<p>In a <strong>local SDK follow-up</strong>, two saved proposals for that sentence both failed <code>intent</code>. One clock gap was −720 minutes. The other was zero. <a href="../Evidence-Explorer.html#clock">Choose <strong>Release both holds</strong></a> to see the recorded MCP branches.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Saved proposal</th>
+<th>Enforced</th>
+<th>Released</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Original parser</td>
+<td>Pending</td>
+<td>06:15, wrong</td>
+</tr>
+<tr>
+<td>Repaired parser</td>
+<td>Pending</td>
+<td>18:15, correct</td>
+</tr>
+</tbody></table></div>
+<p>On seven new confirmations in two orders, both modes went from <strong>8/14 to 14/14</strong>. The known 6:15 p.m. regression still hit the intent guard. <a href="../review/CLOCK.md">All 72 local turns</a> are separate from cloud evidence.</p>
+<p>A <a href="../Evidence-Explorer.html#withdrawal">withdrawal veto</a> helped in a controlled test. In 40 model turns both policies verified <strong>8/20</strong>. Neither booked a withdrawn trip.</p>
+<p>My production recommendation is to <strong>block deterministic contradictions, ask for confirmation when meaning is uncertain, and keep insufficiently tested rules in observe mode</strong>. This bench does not implement that production policy.</p>
+<h2>Bonus</h2>
+<p>On <a href="../Evidence-Explorer.html#c7258af05a24407fbb3f563cee5156ed">the unanswered question</a>, <code>submit_interpretation</code> was denied. The next chat processed 3,856 prompt tokens (3,834 cached), generated three and stopped. No apply. No receipt. The guard never ran.</p>
+<p><a href="../Evidence-Explorer.html#2905cecb11f84ea4855d3f50bb398e30">At midnight</a> in the local follow-up, one conflict check failed. The agent retried and booked 00:20 correctly. The tool error stayed in the trace.</p>
+<p>I now check both the handshake and the data. A meeting can look right when nobody processed my message. And nine successful calls can still send me out twenty minutes early.</p>
+</html>

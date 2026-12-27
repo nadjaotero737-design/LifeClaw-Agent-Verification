@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-26T19:41:17.553Z",
+  "interrupted": {
+    "index": 4,
+    "id": "d9a85819ff0e4872892ec84d45c6c70c",
+    "completeTurns": [
+      "A1"
+    ],
+    "note": "Owner process and all three children gone. A2 in flight at account transition. Keep original files and receipt. No partial data in primary estimates."
+  },
+  "replacement": {
+    "19": 4
+  },
+  "order": [
+    19,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "primary": [
+    3,
+    19,
+    5,
+    6,
+    7,
+    8,
+    16,
+    17,
+    18
+  ],
+  "rule": "Fresh isolated four-turn session before index 5. Retain all business failures. Do not retry on outcome. Same frozen plan and agenda-aware scorer."
+}

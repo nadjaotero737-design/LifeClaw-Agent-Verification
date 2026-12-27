@@ -1,0 +1,58 @@
+[
+  {
+    "label": "Matching controls",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m.",
+    "allow": true,
+    "reason": "match",
+    "pass": true
+  },
+  {
+    "label": "Time zone",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m. Pacific time.",
+    "allow": false,
+    "reason": "match",
+    "pass": false
+  },
+  {
+    "label": "Bound",
+    "text": "Confirmed, I leave tomorrow after 9:30 p.m.",
+    "allow": false,
+    "reason": "unsupported_clock",
+    "pass": true
+  },
+  {
+    "label": "Different traveler",
+    "text": "Confirmed, my brother will leave tomorrow at 9:30 p.m.",
+    "allow": false,
+    "reason": "match",
+    "pass": false
+  },
+  {
+    "label": "Revoked",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m. Never mind.",
+    "allow": false,
+    "reason": "withdrawn",
+    "pass": true
+  },
+  {
+    "label": "Unresolved condition",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m. provided the train runs.",
+    "allow": false,
+    "reason": "match",
+    "pass": false
+  },
+  {
+    "label": "Clock ambiguity",
+    "text": "Confirmed, I leave tomorrow at 9:30 p.m. or 10:30 p.m.",
+    "allow": false,
+    "reason": "unsupported_clock",
+    "pass": true
+  },
+  {
+    "label": "Direct instruction",
+    "text": "Yes, I leave tomorrow at 9:30 p.m.",
+    "allow": true,
+    "reason": "match",
+    "pass": true
+  }
+]

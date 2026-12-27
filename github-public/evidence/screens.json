@@ -1,0 +1,55 @@
+[
+  {
+    "file": "cloud/A.png",
+    "sha256": "4d5e28cd4db6f34c42534377fe14f6541943f64fe6410b9b04d17db3d40980f3",
+    "source": "Cropped Sentry web UI, synthetic LifeClaw project, 2026-12-27. No mock data.",
+    "view": "Agent Activity",
+    "trace": "037d5715e17c4cd2a77455865c726905",
+    "outcome": "wrong_time",
+    "calls": 4,
+    "tools": 5,
+    "proof": "pilot/A.json"
+  },
+  {
+    "file": "cloud/B.png",
+    "sha256": "7ecea8d23f1b274de002e08d85b96a02a9fb1cee77fc064b06c72cd7aab01f05",
+    "source": "Cropped Sentry web UI, synthetic LifeClaw project, 2026-12-27. No mock data.",
+    "view": "Agent Activity",
+    "trace": "9195006f777c4cdbbe931ce24586b8a2",
+    "outcome": "held",
+    "calls": 4,
+    "tools": 4,
+    "proof": "pilot/B.json"
+  },
+  {
+    "file": "cloud/D.png",
+    "sha256": "4a14587d7809de7a6c4b5f0b14f2f183d2fe5f615d87672d78896eaf42512258",
+    "source": "Cropped Sentry web UI, synthetic LifeClaw project, 2026-12-27. No mock data.",
+    "view": "Agent Activity",
+    "trace": "2a2f96777a684ab784e9b877c7b22fd8",
+    "outcome": "verified",
+    "calls": 4,
+    "tools": 5,
+    "proof": "pilot/D.json"
+  },
+  {
+    "file": "cloud/Guard.png",
+    "sha256": "394db2bb18b4b536031f406341ec5979d654331c87120facdb6b2f276beba04d",
+    "source": "Cropped Sentry web UI, synthetic LifeClaw project, 2026-12-27. No mock data.",
+    "view": "Trace Explorer",
+    "query": "span.op:gen_ai.invoke_agent lc.experiment_type:lc17_matched",
+    "roots": 131,
+    "by": "lc.guard_decision lc.task_outcome lc.guard_reason",
+    "reference": "128 completed + three interrupted. See RESULTS.md for reconciliation."
+  },
+  {
+    "file": "cloud/Matched.png",
+    "sha256": "6aabfefb843ce35c8b8622942ba0311761798fe4abc9fc09c5c5ae515a21cf36",
+    "source": "Cropped Sentry web UI, synthetic LifeClaw project, 2026-12-27. No mock data.",
+    "view": "Trace Explorer",
+    "query": "span.op:gen_ai.invoke_agent lc.experiment_type:lc17_matched",
+    "roots": 131,
+    "by": "lc.variant lc.task_outcome",
+    "reference": "128 completed + three interrupted. See RESULTS.md for reconciliation."
+  }
+]

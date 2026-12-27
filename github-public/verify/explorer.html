@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LifeClaw • Evidence Explorer</title>
+<style>
+:root{--ink:#131a28;--mute:#536078;--blue:#224dcd;--deep:#14246a;--pale:#eef2fd;--line:#dce1ee;--bg:#f7f8fb;--paper:#fff;--red:#a6331b;--warn:#fff1e9;--green:#00694e;--mint:#e1f6ee;--mono:Consolas,monospace;--r:15px;--g:clamp(16px,3vw,42px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.53 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.bar,main{max-width:1340px;margin:auto;padding:0 var(--g)}.bar,.row,.tabs,.filters,.legend,.pair,.facts,.kpis{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{min-height:76px;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;font-size:20px;letter-spacing:-.7px;font-weight:750;gap:9px}.logo svg{width:37px}.logo span{font-size:14px;color:var(--mute);font-weight:500;letter-spacing:0;border-left:1px solid var(--line);padding-left:12px}
+button,input,select{font:inherit;color:inherit}button,select,input{font-size:14px;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);max-width:100%;min-height:40px}
+button,select{cursor:pointer}button{font-weight:600}button:hover,select:hover{background:var(--pale);border-color:var(--blue)}:focus-visible{outline:3px solid #d36c2e;outline-offset:3px}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav button{background:transparent;border-color:transparent;color:var(--mute)}button[aria-pressed=true],.primary{background:var(--deep);color:white;border-color:var(--deep)}.primary:hover{background:var(--blue)}
+main{padding-top:30px;padding-bottom:60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3.8vw,54px);line-height:1.07;letter-spacing:-.048em;font-weight:720}h1 em{color:var(--blue);font-style:normal}h2{font-size:23px;letter-spacing:-.7px;line-height:1.22}h3{font-size:17px}p{max-width:83ch;color:var(--mute)}p+p{margin-top:12px}.lead{font-size:17px;margin-top:14px}small,.note{font-size:13px;color:var(--mute)}.eyebrow{font:600 12px var(--mono);letter-spacing:1.45px;text-transform:uppercase;color:var(--blue);margin-bottom:13px}.space{margin-top:20px}.mono,code{font:14px var(--mono);overflow-wrap:anywhere}
+.panel{padding:clamp(15px,2vw,24px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);min-width:0}.panel h2,.panel h3{margin-bottom:10px}.split,.grid,.twins{display:grid;grid-template-columns:1.18fr 1fr;gap:20px;align-items:start}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.twins{grid-template-columns:repeat(2,minmax(0,1fr))}.split>*{min-width:0}.intro{padding:20px 0}.accent{border-top:4px solid var(--blue)}.row{justify-content:space-between}.row h2,.row h3{margin-bottom:0}
+.badge{font-size:12px;font-weight:700;letter-spacing:.25px;display:inline-block;background:var(--pale);color:var(--deep);padding:4px 9px;border-radius:6px;white-space:nowrap}.bad{background:var(--warn)!important;color:var(--red)!important}.ok{background:var(--mint)!important;color:var(--green)!important}.focus{color:var(--blue)}.kpis{display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;gap:0;border:1px solid var(--line);border-radius:var(--r);background:white}.kpis>div{padding:18px 22px}.kpis>div+div{border-left:1px solid var(--line)}.kpis strong{display:block;font-size:clamp(22px,2vw,33px);letter-spacing:-1px;line-height:1.25}.kpis span{font-size:14px;color:var(--mute)}
+.wrap{max-width:100%;overflow:auto}table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid var(--line)}th{font-weight:600;background:var(--bg);color:var(--mute);font-size:13px}td button{padding:5px 10px;font-size:13px;min-height:34px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--pale)}.numeric td:not(:first-child),.numeric th:not(:first-child){text-align:right}
+.filters,.tabs{gap:7px;margin:17px 0}.filters label{font-size:12px;color:var(--mute);font-weight:600}.filters select,.filters input{display:block;margin-top:4px;color:var(--ink);font-weight:400}.filters label:last-child{flex:1;min-width:154px}.filters input{width:100%}
+.story{background:var(--deep);color:white;border:0;position:relative;overflow:hidden;padding:24px}.story p,.story small{color:#dce4fa}.story .row{margin-bottom:15px}.story .mono{font-size:13px}.story .facts{gap:5px}.story strong{font:600 28px var(--mono)}.story button{color:var(--deep)}
+.trace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:16px}.trace label{font-size:13px}.tracks{margin-top:12px;min-width:440px}.track{display:grid;grid-template-columns:168px 1fr 76px;align-items:center;gap:9px;border:1px solid transparent;border-radius:7px;background:transparent;width:100%;text-align:left;padding:6px;font-size:13px;font-weight:500}.track.chosen{background:var(--pale);border-color:var(--blue)}.track b{text-align:right;font:12px var(--mono)}.rail{display:block;position:relative;background:repeating-linear-gradient(to right,#e3e7f2 0 1px,transparent 1px 25%);height:22px;border-right:1px solid var(--line)}
+.rail i{position:absolute;height:12px;top:5px;min-width:3px;border-radius:3px}.chat{background:var(--blue)}.tool{background:#008568}.deny{background:#cc502a}.db{background:#8151b1}.phase{background:#a6b0c9}.legend{gap:14px;color:var(--mute);font-size:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.detail{background:var(--bg);border-radius:9px;padding:13px;font-size:14px;min-height:65px;overflow-wrap:anywhere}.detail p{margin:4px 0}.facts{gap:8px}.facts b{font-weight:650}.figure{display:block;max-width:100%;width:100%;padding:0;overflow:hidden;line-height:0;border-radius:9px}.figure img{width:100%;height:auto}.mat td,.mat th{text-align:center;border:3px solid white;padding:9px}.mat td{background:var(--pale)}.mat td.na{background:var(--bg);color:var(--mute)}.mat td.pass{background:var(--mint);color:var(--green);font-weight:700}
+.stack{display:flex;overflow:hidden;border-radius:5px;height:16px;background:var(--bg);margin:7px 0 13px}.stack i{display:block}.big{font-size:34px;font-weight:700;letter-spacing:-1px}.pill{border-left:3px solid var(--blue);padding:9px 15px;background:var(--pale);font-size:14px;color:var(--deep)}details summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}dialog{width:min(97vw,1650px);padding:15px;border:1px solid var(--line);border-radius:14px;max-height:96vh;overflow:auto}dialog::backdrop{background:#111733c9}dialog img{max-width:100%;display:block;margin:auto}footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;font-size:13px;color:var(--mute)}.link{background:none;color:var(--blue);border:none;padding:4px}.num{font-family:var(--mono)}
+@media(max-width:1010px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trace,.split{grid-template-columns:minmax(0,1fr)}.bar{gap:6px}.kpis{grid-template-columns:repeat(2,1fr)}.kpis>div:nth-child(3){border:0}.intro{padding:0}}
+@media(max-width:670px){.grid,.twins{grid-template-columns:minmax(0,1fr)}nav button{font-size:13px;min-height:35px;padding:6px 8px}main{padding-top:20px}.kpis>div{padding:12px}.kpis span{font-size:12px}.logo{font-size:18px}.track{grid-template-columns:130px 1fr 64px;font-size:12px}.tracks{min-width:300px}.panel{padding:13px}.filters label,.filters select{max-width:100%}button{padding:7px 9px}.story strong{font-size:22px}.bar{padding-bottom:8px}.tabs button{font-size:13px}.trace{gap:12px}}
+</style></head>
+<body><header><div class="bar"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#224dcd"/><path d="M6 24h7V12h7v16h7V16h7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="34" cy="16" r="3" fill="#ffb675"/></svg>LifeClaw <span>Evidence Explorer</span></div><nav aria-label="Sections"></nav></div></header>
+<main><div id="view"></div><footer>LifeClaw 1.6 &nbsp; / &nbsp; Offline evidence · Synthetic calendars · All times measured locally · No live connection to Sentry</footer></main>
+<dialog id="zoom"><div class="row"><b id="zoomLabel"></b><button id="close">Close ×</button></div><img id="image" alt="Sentry capture"></dialog>
+<script>
+'use strict'
+const data=/*PAYLOAD*/
+const {turns,controller:c,screens,summary,probes,chosen}=data,{stats,pairs}=summary
+const $=q=>document.querySelector(q),view=$('#view')
+const num=(n,d=0)=>n==null?'–':n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d})
+const sec=n=>n<.1?num(1000*n,2)+' ms':num(n,2)+' s'
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const wrap=(body,cl='')=>'<section class="panel '+cl+'">'+body+'</section>'
+const badge=(s,cl='')=>'<span class="badge '+cl+'">'+esc(s)+'</span>'
+const verdict=ok=>badge(ok?'Pass':'Fail',ok?'ok':'bad')
+const heading=(k,h,p)=>'<div class="eyebrow">'+k+'</div><h1>'+h+'</h1><p class="lead">'+p+'</p>'
+const btn=(a,t,cl='',pressed)=>'<button data-do="'+esc(a)+'" class="'+cl+'"'+(pressed===undefined?'':' aria-pressed="'+pressed+'"')+'>'+esc(t)+'</button>'
+const table=(cols,rows,cl='')=>'<div class="wrap"><table class="'+cl+'"><thead><tr>'+cols.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(d=>'<td>'+d+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const kpis=rows=>'<div class="kpis space">'+rows.map(([n,s])=>'<div><strong>'+n+'</strong><span>'+s+'</span></div>').join('')+'</div>'
+const row=(a,b)=>'<div class="row">'+a+b+'</div>'
+const tabs=(prefix,values,val)=>'<div class="tabs">'+values.map(([k,t])=>btn(prefix+'|'+k,t,'',k===val)).join('')+'</div>'
+const find=(idx,key)=>turns.find(t=>t.index===idx&&t.key===key)
+const stories=[find(13,'P4'),find(11,'P10'),find(15,'H1'),find(30,'H1'),find(23,'A2')]
+const captions=['Missing receipt','Verified no-op','Wrong time','Time repaired','Pending at 17:30']
+const context=[
+ 'The meeting did not move. All three chats finished, but the proposal was denied. There is no apply step.',
+ 'Same synthetic sentence and starting event. The model proposed ignore. The controller applied it once. A no-op still needs a receipt.',
+ 'Every tool succeeded. The shared parser dropped twenty minutes from the Chinese time. Both the conflict check and the write used 07:00.',
+ 'After the parser change, the original H1 sentence produced 07:20. This is a regression test after discovery, separate from the holdout.',
+ 'Reverse-order replication. The time was correct, but the event stayed pending. A review receipt cannot satisfy a confirmed booking.'
+]
+const nav=[['home','Investigation'],['log','Trace log'],['perf','Performance'],['coverage','Coverage'],['cloud','Sentry captures'],['methods','Methods']]
+let page='home',active=stories[0],group='combined',shot=9,kind='all',variant='all',status='all',query=''
+const cloud=t=>screens.find(s=>s.trace===t.trace)
+const gotoTrace=t=>btn('turn|'+t.trace,t.trace.slice(0,8)+' ↗','link mono')
+function showShot(i){
+ const s=screens[i]
+ return '<button class="figure space" data-do="zoom|'+i+'" aria-label="Enlarge '+esc(s.name)+'"><img src="'+s.src+'" alt="'+esc(s.caption)+'"></button><p class="note space">Sentry UI · V'+s.version+' · '+esc(s.caption)+' · Click to enlarge</p>'
+}
+function logRows(){
+ const list=turns.filter(t=>(kind==='all'||kind===t.cohort)&&(variant==='all'||variant===t.policy)&&(status==='all'||(status==='fail')!==t.outcome.business_success)&&[t.key,t.trace,'#'+t.index,t.outcome.classification].join(' ').toLowerCase().includes(query.toLowerCase()))
+ $('#list').innerHTML='<div class="row"><h3>'+list.length+' matching turns</h3>'+btn('reset','Clear filters')+'</div>'+(list.length?table(['Run','Case','Policy','Cohort','Trace','Result','First failure','Time','Chats','MCP','Input','Output'],list.map(t=>['#'+t.index,t.key,t.policy,t.cohort,gotoTrace(t),verdict(t.outcome.business_success),t.outcome.errors[0]||'–',sec(t.elapsed),t.llm,t.tools,num(t.input),num(t.output)])):'<p>No match. Try a case code or part of a Trace ID.</p>')
+}
+function log(){
+ const select=(name,label,values,current)=>'<label>'+label+'<select id="'+name+'">'+['all',...values].map(v=>'<option '+(current===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'
+ return heading('02 / All runs','Trace log','Open any ID to inspect its measured spans and SQLite result. Includes the pilot, the false positives and the one completed turn of interrupted run #4.')+'<div class="filters">'+select('kind','Cohort',[...new Set(turns.map(t=>t.cohort))],kind)+select('variant','Variant',['V0','V1','V2'],variant)+select('status','Result',['pass','fail'],status)+'<label>Find a turn<input id="search" type="search" value="'+esc(query)+'" placeholder="P4, #13, trace ID or failure code"></label></div><div class="panel" id="list"></div>'
+}
+function home(){
+ const t=active,o=t.outcome,i=stories.indexOf(t),p=stats.combined
+ const title=heading('01 / Verification lab &nbsp; · &nbsp; OpenClaw + Qwen3 4B','The calendar was right.<br><em>The agent was wrong.</em>','“The meeting hasn’t been cancelled. It’s still on.” Two runs left the same meeting at 15:00. Only one produced a receipt.')
+ const hero='<div class="panel story">'+row('<small>SQLite · P4 / P10</small>',badge('Same initial event'))+'<div class="row"><strong>15:00 → 15:00</strong><span class="mono">LC-1 · v1</span></div>'+row('<p>V1 &nbsp; Proposal denied</p>',badge('No receipt','bad'))+row('<p>V2 &nbsp; Ignore applied</p>',badge('Verified','ok'))+'</div>'
+ const lead='<div class="split"><div class="intro">'+title+'</div>'+hero+'</div>'
+ return lead+kpis([[turns.length,'Recorded V1.6 turns'],[p.V2.total.post+' / '+p.V2.total.llm,'V2 chats after apply · ablation'],[pairs[0].covered+' / '+pairs[0].pairs,'Reachable pairs · each pass'],[c.summary.passed+' / '+c.summary.executed,'Controller sequences passed']])+
+ tabs('story',captions.map((s,k)=>[String(k),s]),String(i))+
+ '<div id="inspect">'+wrap(row('<h2>'+t.key+' · '+t.policy+' <small> &nbsp; #'+t.index+' / '+t.cohort+'</small></h2>','<div class="facts">'+verdict(o.business_success)+badge(o.classification,o.business_success?'ok':'bad')+'</div>')+
+ '<p class="space">'+esc(i<0?t.spec.text:context[i])+'</p><p class="mono">'+t.trace+'</p>'+
+ '<div class="trace space"><div><h3>Recorded waterfall &nbsp; <small>'+sec(t.elapsed)+' · local replay</small></h3><div class="legend">'+[['chat','LLM HTTP'],['tool','MCP'],['deny','Denied'],['db','Oracle']].map(([k,s])=>'<span><i class="'+k+'"></i>'+s+'</span>').join('')+'</div><div class="wrap"><div class="tracks" id="tracks"></div></div><div id="detail" class="detail space"></div><p class="note space">Select a row for exact timing. Very short spans are drawn at least 3 px wide. Blank time includes CLI and gateway work.</p></div>'+
+ '<div><h3>SQLite diff</h3><p class="note">Event projection · unchanged expected for other IDs</p>'+diff(t)+'<div class="space facts">'+[['Model',o.model_success],['Tools',o.tool_success],['Receipt',o.receipt_valid],['Intent',o.oracle_match],['Side effects absent',!o.unexpected_side_effect]].map(([k,v])=>badge(k+' '+(v?'✓':'×'),v?'ok':'bad')).join('')+'</div><p class="note space">Persisted step sequence</p><p class="mono">'+esc(o.receipt.steps.join(' → ')||'none')+'</p>'+
+ (cloud(t)?btn('capture|'+screens.indexOf(cloud(t)),'See Sentry capture ↗','space primary'):'<p class="note space">SDK evidence · HTTP '+t.delivery.code+' · no capture for this turn</p>')+'</div></div>'+
+ '<details class="space"><summary>Assertion log and sanitized turn</summary><pre>'+esc(JSON.stringify({...t,events:undefined},null,2))+'</pre></details>')+'</div>'
+}
+function diff(t){
+ const o=t.outcome,keys=['id','version','topic','state','day','start','end','zone','draft'],a=o.before,b=o.after
+ const ids=[...new Set([...a,...b,o.expected].filter(Boolean).map(e=>e.id))]
+ return ids.map(id=>{const left=a.find(e=>e.id===id),right=b.find(e=>e.id===id),want=o.expected?.id===id?o.expected:left
+ return table(['Field','Before','After','Expected'],keys.map(k=>[k,left?.[k]??'–',right?.[k]!==want?.[k]?badge(right?.[k]??'–','bad'):right?.[k]??'–',want?.[k]??'–'].map((v,n)=>n===2&&right?.[k]!==want?.[k]?v:esc(v))))}).join('')+'<p class="note">Calendar revision '+o.receipt.rev.join(' → ')+' · Applied '+(o.receipt.applied?'yes':'no')+'</p>'
+}
+function drawTracks(n){
+ const t=active,a=[...t.events,{kind:'db',name:'SQLite scoreboard',status:t.outcome.business_success?'ok':'mismatch',...t.oracle}]
+ if(n==null)n=Math.max(0,a.findIndex(x=>x.status!=='ok'))
+ $('#tracks').innerHTML=a.map((e,i)=>'<button class="track '+(i===n?'chosen':'')+'" data-do="span|'+i+'" aria-current="'+(i===n)+'"><span>'+esc(e.name||'Qwen3 · chat')+'</span><span class="rail"><i class="'+(e.status==='denied'?'deny':e.kind)+'" style="left:'+100*(e.start-t.start)/t.elapsed+'%;width:'+100*(e.end-e.start)/t.elapsed+'%"></i></span><b>'+sec(e.end-e.start)+'</b></button>').join('')
+ const e=a[n]
+ $('#detail').innerHTML=row('<b>'+esc(e.name||'Qwen3 · chat')+'</b>',badge(e.status,e.status==='ok'?'ok':'bad'))+'<p>+'+sec(e.start-t.start)+' · '+sec(e.end-e.start)+' · '+esc(e.phase||'verification')+'</p>'+
+ (e.kind==='chat'?'<p>Input '+num(e.input)+' · Cached '+num(e.cached)+' · Output '+num(e.output)+' · After apply '+(e.afterWrite?'yes':'no')+'</p>':e.kind==='db'?'<p>'+esc(t.outcome.errors.join(' · ')||'All applicable checks passed')+'</p>':'<p>Retry '+(e.retry?'yes':'no')+' · Repeated '+(e.repeat?'yes':'no')+'</p>')
+}
+
+function performanceView(){
+ const groups=[['combined','All six orders'],['primary','Primary'],['replication','Reverse orders']]
+ const arms=Object.entries(stats[group])
+ const m=(label,key,d=2)=>[label+' · median',...arms.map(([,x])=>num(x.median[key],d))]
+ const sum=(label,key,d=0)=>[label,...arms.map(([,x])=>num(x.total[key],d))]
+ const matrix=[['Verified turns',...arms.map(([,x])=>x.total.ok+' / '+x.total.n)],sum('Silent flags · total','silent'),m('Four turns · s','wall'),m('First turn · s','cold'),m('Next three · s','warm'),m('Server readiness · s','ready'),m('Model HTTP · s','http'),m('Input incl. cache','input',1),m('Cache reads','cached',1),m('Generated','output',1),sum('Total elapsed · s','wall',2),sum('Total chats','llm'),sum('Chats after apply','post'),sum('Total tools','tools'),sum('Total generated','output'),sum('Tokens / verified turn','perSuccess'),sum('Anomalous calls','problems'),sum('Tool retries','retries')]
+ const cols=['Variant','V0','V1','V2'],max=Math.max(...arms.map(([,x])=>x.median.wall))
+ const timing=[['Model HTTP','modelHTTP'],['MCP handlers','mcpHandler'],['MCP client overhead','mcpTransport'],['SQLite check','oracle'],['Spawn to preload','spawnToPreload'],['CLI before connect','cliBeforeConnect'],['TCP connect','gatewayConnect'],['CLI after close','cliAfterClose'],['Unattributed','unattributed']]
+ return heading('03 / Three-arm ablation','Where the seconds went','Each run started fresh services and processed the same four turns. V1 keeps the commit tool. V2 moves application and readback to a controller.')+
+ tabs('group',groups,group)+'<div class="twins">'+wrap('<h2>Run medians and totals</h2><p class="note">'+arms[0][1].rows.length+' runs per arm. Each median uses one observation per run.</p>'+table(cols,matrix,'numeric'))+
+ '<div>'+wrap('<h2>Median time · four turns</h2>'+arms.map(([v,x],i)=>'<div class="space">'+row('<b>'+['V0 · Original','V1 · Lean prompt','V2 · Controller'][i]+'</b>','<b>'+sec(x.median.wall)+'</b>')+'<div class="stack"><i class="'+['phase','chat','tool'][i]+'" style="width:'+100*x.median.wall/max+'%"></i></div></div>').join('')+'<p class="note">Range by arm in seconds &nbsp; '+arms.map(([v,x])=>v+' '+x.range.wall.map(n=>num(n,1)).join('–')).join(' · ')+'</p>')+
+ wrap('<h2>Cumulative time shares</h2><p class="note">Each interval counts once, summed over all measured turns in this cohort.</p>'+table(cols,timing.map(([label,k])=>[label,...arms.map(([,x])=>num(x.total[k]*100/x.total.wall,2)+'%')]),'numeric')+'<p class="note">Only the controller exposes its full MCP round trip. Gateway connection measures the socket handshake. The remaining gap is unresolved.</p>','space')+'</div></div>'+
+ wrap('<h2>Every run</h2>'+table(['Run','Arm','Pass','Wall','First','Next 3','HTTP','Chats','After apply','Input','Cache','Output','MCP'],arms.flatMap(([,x])=>x.rows).sort((a,b)=>a.index-b.index).map(x=>[gotoTrace(find(x.index,'A1'))+' #'+x.index,x.policy,x.ok+'/4',sec(x.wall),sec(x.cold),sec(x.warm),sec(x.http),x.llm,x.post,num(x.input),num(x.cached),num(x.output),x.tools]),'numeric')+'<p class="note">Run links open A1. Totals include failed turns. Cache reads are part of input. Cost per verified turn includes all input and output spent. The stages changed together, so no single change gets causal credit.</p>','space')
+}
+function matrix(x,y){
+ const cells=pairs[0].cells.filter(c=>c.x===x&&c.y===y)
+ const xs=[...new Set(cells.map(c=>c.a))],ys=[...new Set(cells.map(c=>c.b))]
+ return wrap('<h3>'+x+' × '+y+'</h3><div class="wrap"><table class="mat"><tr><th></th>'+ys.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+xs.map(a=>'<tr><th>'+a+'</th>'+ys.map(b=>{
+ const hits=pairs.map(p=>p.cells.find(q=>q.a===a&&q.b===b&&q.x===x&&q.y===y))
+ return !hits[0].legal?'<td class="na">–</td>':'<td class="'+(hits.every(h=>h.hits)?'pass':'bad')+'">'+hits.map(h=>h.hits).join(' / ')+'</td>'
+ }).join('')+'</tr>').join('')+'</table></div>')
+}
+function coverage(){
+ const s=c.summary,obs=turns.filter(t=>t.cohort==='pairwise')
+ const testRows=chosen.map((r,i)=>{
+  const t=obs.filter(t=>t.key==='P'+(i+1))
+  return ['P'+(i+1),r.intent,r.info,r.db,r.policy,...t.map(x=>verdict(x.outcome.business_success)+gotoTrace(x))]
+ })
+ const dims=['intent','info','db','policy']
+ const labels=Object.keys(c.domains)
+ const fault=c.executed.filter(t=>t.expected==='uncertain_commit').length
+ const scripts=c.executed.map((test,i)=>['#'+(i+1),...labels.map(k=>test.row[k]),test.actual,verdict(test.pass)])
+ return heading('04 / Functional coverage','Coverage and correctness','The model faced a compact selection of legal inputs. A separate bench exercised real MCP handlers against isolated SQLite without invoking a model.')+
+ kpis([[obs.filter(t=>t.outcome.business_success).length+' / '+obs.length,'Pairwise turns verified'],[s.reachable+' / '+s.raw,'Reachable controller sequences'],[s.killed+' / '+s.valid,'First mutation set detected'],[probes.length-1,'New counterexamples']])+
+ wrap('<h2>Pairwise matrix · real model</h2><p>Each cell counts observed cases in pass 1 / pass 2. A dash means infeasible. A hit can fail the business check.</p><div class="space facts">'+pairs.map((p,i)=>badge('Pass '+(i+1)+' · '+p.covered+' / '+p.pairs+' legal pairs','ok')).join('')+badge(chosen.length+' of '+pairs[0].legal+' legal scenarios')+'</div>','space')+
+ '<div class="grid space">'+dims.flatMap((x,i)=>dims.slice(i+1).map(y=>matrix(x,y))).join('')+'</div>'+
+ wrap('<h2>What actually ran</h2>'+table(['Case','Intent','Information','Initial state','Policy','Pass 1','Pass 2'],testRows)+'<p class="note">Different case mixes by policy. Use the matched ablation for comparisons. P3 and P8 failed the exact topic check twice each.</p>','space')+
+ wrap('<h2>Controller matrix · no model</h2><p>'+s.executed+' reachable, '+s.passed+' met expectations, '+s.failed+' unexpected results. '+fault+' intentionally lost replies pass the test by returning uncertainty. They are not confirmed business successes.</p>'+table(['ID',...labels,'Observed','Contract'],scripts)+
+ '<details class="space"><summary>All '+s.excluded+' excluded states and reasons</summary>'+table(['Combination','Why excluded'],c.excluded.map(x=>[labels.map(k=>x.row[k]).join(' / '),esc(x.why.join(' · '))]))+'</details><details class="space"><summary>Assertion activity</summary>'+table(['Controller check','Exercised','True','False'],Object.entries(c.checks).map(([k,v])=>[k,v.exercised,v.true,v.false]))+table(['Agent check · all cohorts','Exercised','True','False'],Object.entries(summary.assertions).map(([k,v])=>[k,v.exercised,v.true,v.false]))+'</details>','space')+
+ '<div class="twins space">'+wrap('<h2>Mutation testing</h2><p>Isolated changes to real test databases. '+s.survived+' survivors in the first valid set. Key order was an equivalent control.</p>'+table(['Mutation','Result','First check'],c.mutations.map(m=>[m.name,m.equivalent?badge('Equivalent'):badge(m.killed?'Killed':'Survived',m.killed?'ok':'bad'),m.errors[0]||'–'])))+
+ wrap('<h2>Then four escaped</h2><p>The original scorer missed all four additional corruptions. Supplemental checks caught each one in a separate study. They do not change the recorded model verdicts.</p>'+table(['Second set','Original','Supplement'],probes.map(p=>[p.name,p.name==='control'?'Clean':badge('Miss','bad'),p.extra.join(', ')||'Clean']))+'<div class="pill space">A perfect result on a handpicked mutation set did not prove the checker was complete.</div>')+'</div>'
+}
+function captures(){
+ const s=screens[shot],t=turns.find(t=>t.trace===s.trace)
+ return heading('05 / Captured evidence','Inside Sentry','Cropped UI captures from the dedicated project. The historical group belongs to V1.5. Replay graphics elsewhere are derived from measurements.')+
+ tabs('shot',[...screens.slice(9),...screens.slice(0,9)].map(s=>[String(screens.indexOf(s)),s.name]),String(shot))+
+ wrap(row('<h2>'+esc(s.caption)+'</h2>',t?gotoTrace(t):badge('V1.5 archive'))+'<p class="mono space">'+esc(s.trace)+'</p>'+showShot(shot)+'<p class="mono space">SHA-256 '+s.sha256+'</p>')
+}
+function methods(){
+ const routed=turns.filter(t=>t.delivery.routed).length
+ const blocks=['holdout','metamorphic','regression','targeted']
+ return heading('06 / Audit trail','How to read this evidence','The inputs are synthetic. Controlled expectations are external labels. In production there is no universal answer key.')+
+ '<div class="twins space">'+wrap('<h2>Five layers</h2>'+table(['Layer','Question'],[['L1','Did the local model finish?'],['L2','Did we observe the application and response?'],['L3','Do revision, identity and receipts agree?'],['L4','Did the expected decision and state occur?'],['L5','Were unrelated records preserved?']])+'<p class="space">A silent flag means the model finished, acceptance failed and either every tool reported success or the event projection appeared unchanged. The definition includes topic-only mismatches and calibration errors.</p>')+
+ wrap('<h2>Delivery boundary</h2><p>'+turns.length+' unique SDK traces with HTTP 200. Only the later '+routed+' included the restored SDK routing field. Two earlier spot checks showed zero chat calls in Sentry despite local spans. The first '+(turns.length-routed)+' have limited or unverified AI detail in the cloud. No IDs were sent twice.</p><p>Open the Sentry captures for the two verified V1.6 trace examples. A transport receipt cannot establish cloud indexing.</p>')+'</div>'+
+ wrap('<h2>Held-out and post-discovery tests</h2><p>H1 exposed a shared time parser defect. The fix was evaluated separately. M1–M8 change wording, punctuation, time notation and language. These results describe specific synthetic inputs.</p>'+table(['Cohort','Case','Text','Expected','Stored','Check','Trace'],turns.filter(t=>blocks.includes(t.cohort)).map(t=>[t.cohort,t.key,esc(t.spec.text),t.outcome.expected?.start||'–',t.outcome.after.at(-1)?.start||'–',verdict(t.outcome.business_success),gotoTrace(t)])),'space')+
+ wrap('<h2>Recompute locally</h2><p>From the unpacked submission run <code>node review/verify.cjs</code> with Node 26. The checker rebuilds pair coverage from executed turns, verifies the trace tree and timing intervals, then checks the controller evidence. The HTML has no external data dependencies.</p><p>Input SHA-256</p><p class="mono">'+data.hash+'</p><p>Each ablation arm ran three times in the primary study and three times in the reverse-order extension. #0–2 are retained calibration runs with an overly strict revision check. #4 stopped after A1. #19 replaced it. Local GPU time and electricity were not priced.</p>','space')
+}
+function render(scroll=false){
+ $('nav').innerHTML=nav.map(([key,label])=>btn('page|'+key,label,'',page===key)).join('')
+ view.innerHTML=({home,log,perf:performanceView,coverage,cloud:captures,methods})[page]()
+ if(page==='home')drawTracks()
+ if(page==='log')logRows()
+ if(scroll)window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]')
+ if(!b)return
+ const [k,v]=b.dataset.do.split('|')
+ if(k==='span'){drawTracks(+v);$('.chosen').focus({preventScroll:true});return}
+ if(k==='zoom'){
+  $('#image').src=screens[+v].src;$('#zoomLabel').textContent=screens[+v].caption
+  $('#zoom').showModal();$('#zoom').scrollTop=0;return
+ }
+ if(k==='page'){page=v;if(page==='home')active=stories[0]}
+ if(k==='turn'){active=turns.find(t=>t.trace===v);page='home'}
+ if(k==='story')active=stories[+v]
+ if(k==='group')group=v
+ if(k==='shot'||k==='capture'){page='cloud';shot=+v}
+ if(k==='reset'){query='';kind=variant=status='all'}
+ render(k==='page'||k==='capture')
+ if(k==='turn'||k==='story'){$('#inspect').scrollIntoView({block:'start'});$('#inspect').tabIndex=-1;$('#inspect').focus({preventScroll:true})}
+ if(k==='capture')$('.figure').focus({preventScroll:true})
+ if(!['story','turn','capture'].includes(k))Array.from(document.querySelectorAll('[data-do]')).find(el=>el.dataset.do===b.dataset.do)?.focus({preventScroll:true})
+})
+$('#close').onclick=()=>$('#zoom').close()
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;logRows()}})
+document.addEventListener('change',e=>{
+ if(e.target.id==='kind')kind=e.target.value
+ else if(e.target.id==='variant')variant=e.target.value
+ else if(e.target.id==='status')status=e.target.value
+ else return
+ logRows()
+})
+render()
+</script></body></html>

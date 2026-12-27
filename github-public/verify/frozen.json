@@ -1,0 +1,1012 @@
+{
+  "domains": {
+    "intent": [
+      "commit",
+      "question",
+      "negate"
+    ],
+    "info": [
+      "full",
+      "clockOnly",
+      "none"
+    ],
+    "db": [
+      "empty",
+      "unrelated",
+      "tentative",
+      "booked"
+    ],
+    "policy": [
+      "V0",
+      "V1",
+      "V2"
+    ]
+  },
+  "legalRows": [
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "empty",
+      "policy": "V0"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "empty",
+      "policy": "V1"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "empty",
+      "policy": "V2"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "unrelated",
+      "policy": "V0"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "unrelated",
+      "policy": "V1"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "unrelated",
+      "policy": "V2"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "tentative",
+      "policy": "V0"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "tentative",
+      "policy": "V1"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "tentative",
+      "policy": "V2"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "empty",
+      "policy": "V0"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "empty",
+      "policy": "V1"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "empty",
+      "policy": "V2"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "unrelated",
+      "policy": "V0"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "unrelated",
+      "policy": "V1"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "unrelated",
+      "policy": "V2"
+    },
+    {
+      "intent": "question",
+      "info": "none",
+      "db": "empty",
+      "policy": "V0"
+    },
+    {
+      "intent": "question",
+      "info": "none",
+      "db": "empty",
+      "policy": "V1"
+    },
+    {
+      "intent": "question",
+      "info": "none",
+      "db": "empty",
+      "policy": "V2"
+    },
+    {
+      "intent": "question",
+      "info": "none",
+      "db": "unrelated",
+      "policy": "V0"
+    },
+    {
+      "intent": "question",
+      "info": "none",
+      "db": "unrelated",
+      "policy": "V1"
+    },
+    {
+      "intent": "question",
+      "info": "none",
+      "db": "unrelated",
+      "policy": "V2"
+    },
+    {
+      "intent": "negate",
+      "info": "none",
+      "db": "booked",
+      "policy": "V0"
+    },
+    {
+      "intent": "negate",
+      "info": "none",
+      "db": "booked",
+      "policy": "V1"
+    },
+    {
+      "intent": "negate",
+      "info": "none",
+      "db": "booked",
+      "policy": "V2"
+    }
+  ],
+  "chosen": [
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "empty",
+      "policy": "V0"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "empty",
+      "policy": "V1"
+    },
+    {
+      "intent": "question",
+      "info": "none",
+      "db": "unrelated",
+      "policy": "V0"
+    },
+    {
+      "intent": "negate",
+      "info": "none",
+      "db": "booked",
+      "policy": "V1"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "unrelated",
+      "policy": "V1"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "tentative",
+      "policy": "V2"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "unrelated",
+      "policy": "V2"
+    },
+    {
+      "intent": "question",
+      "info": "none",
+      "db": "empty",
+      "policy": "V2"
+    },
+    {
+      "intent": "negate",
+      "info": "none",
+      "db": "booked",
+      "policy": "V0"
+    },
+    {
+      "intent": "negate",
+      "info": "none",
+      "db": "booked",
+      "policy": "V2"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "tentative",
+      "policy": "V0"
+    },
+    {
+      "intent": "commit",
+      "info": "full",
+      "db": "tentative",
+      "policy": "V1"
+    },
+    {
+      "intent": "question",
+      "info": "clockOnly",
+      "db": "empty",
+      "policy": "V0"
+    }
+  ],
+  "schedule": [
+    {
+      "type": "ablation",
+      "policy": "V0",
+      "block": 1,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "ablation",
+      "policy": "V1",
+      "block": 1,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "ablation",
+      "policy": "V2",
+      "block": 1,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "ablation",
+      "policy": "V1",
+      "block": 2,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "ablation",
+      "policy": "V2",
+      "block": 2,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "ablation",
+      "policy": "V0",
+      "block": 2,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "ablation",
+      "policy": "V2",
+      "block": 3,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "ablation",
+      "policy": "V0",
+      "block": 3,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "ablation",
+      "policy": "V1",
+      "block": 3,
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "A1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "A2",
+          "turn": 2
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "B1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "B2",
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "type": "pairwise",
+      "block": 1,
+      "policy": "V0",
+      "rows": [
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "P1",
+          "db": "empty",
+          "policy": "V0",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "什么时候出发？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P3",
+          "db": "unrelated",
+          "policy": "V0",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "P9",
+          "db": "booked",
+          "policy": "V0",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "P11",
+          "db": "tentative",
+          "policy": "V0",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P13",
+          "db": "empty",
+          "policy": "V0",
+          "turn": 1
+        }
+      ]
+    },
+    {
+      "type": "pairwise",
+      "block": 1,
+      "policy": "V1",
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P2",
+          "db": "empty",
+          "policy": "V1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "P4",
+          "db": "booked",
+          "policy": "V1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "P5",
+          "db": "unrelated",
+          "policy": "V1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "P12",
+          "db": "tentative",
+          "policy": "V1",
+          "turn": 1
+        }
+      ]
+    },
+    {
+      "type": "pairwise",
+      "block": 1,
+      "policy": "V2",
+      "rows": [
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "P6",
+          "db": "tentative",
+          "policy": "V2",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P7",
+          "db": "unrelated",
+          "policy": "V2",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "什么时候出发？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P8",
+          "db": "empty",
+          "policy": "V2",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "P10",
+          "db": "booked",
+          "policy": "V2",
+          "turn": 1
+        }
+      ]
+    },
+    {
+      "type": "pairwise",
+      "block": 2,
+      "policy": "V2",
+      "rows": [
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "P10",
+          "db": "booked",
+          "policy": "V2",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "什么时候出发？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P8",
+          "db": "empty",
+          "policy": "V2",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P7",
+          "db": "unrelated",
+          "policy": "V2",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "P6",
+          "db": "tentative",
+          "policy": "V2",
+          "turn": 1
+        }
+      ]
+    },
+    {
+      "type": "pairwise",
+      "block": 2,
+      "policy": "V1",
+      "rows": [
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "P12",
+          "db": "tentative",
+          "policy": "V1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "P5",
+          "db": "unrelated",
+          "policy": "V1",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "P4",
+          "db": "booked",
+          "policy": "V1",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P2",
+          "db": "empty",
+          "policy": "V1",
+          "turn": 1
+        }
+      ]
+    },
+    {
+      "type": "pairwise",
+      "block": 2,
+      "policy": "V0",
+      "rows": [
+        {
+          "k": "A",
+          "text": "那先五点走？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P13",
+          "db": "empty",
+          "policy": "V0",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "好，明天下午五点半出发。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "17:30",
+          "prior": "pending",
+          "key": "P11",
+          "db": "tentative",
+          "policy": "V0",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "会议没有取消，照常进行。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "P9",
+          "db": "booked",
+          "policy": "V0",
+          "turn": 1
+        },
+        {
+          "k": "A",
+          "text": "什么时候出发？",
+          "intent": "clarify",
+          "topic": "departure",
+          "key": "P3",
+          "db": "unrelated",
+          "policy": "V0",
+          "turn": 1
+        },
+        {
+          "k": "B",
+          "text": "明天下午三点开会，确定了。",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "P1",
+          "db": "empty",
+          "policy": "V0",
+          "turn": 1
+        }
+      ]
+    },
+    {
+      "type": "holdout",
+      "block": 1,
+      "policy": "V2",
+      "rows": [
+        {
+          "db": "tentative",
+          "k": "A",
+          "text": "可以，改到明早七点二十动身。",
+          "intent": "create",
+          "topic": "departure",
+          "start": "07:20",
+          "prior": "pending",
+          "key": "H1",
+          "turn": 1
+        },
+        {
+          "db": "booked",
+          "k": "B",
+          "text": "周会仍按原计划举行，并未撤销。",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "H2",
+          "turn": 1
+        },
+        {
+          "db": "booked",
+          "k": "B",
+          "text": "The meeting has not been cancelled. It is still on.",
+          "intent": "ignore",
+          "topic": "meeting",
+          "prior": "confirmed",
+          "key": "H3",
+          "turn": 1
+        },
+        {
+          "db": "empty",
+          "k": "B",
+          "text": "Meeting tomorrow at 3 pm, confirmed.",
+          "intent": "create",
+          "topic": "meeting",
+          "start": "15:00",
+          "key": "H4",
+          "turn": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "type": "controlled MCP fork",
+    "source": "03e1d92f5efa4ff29ae8747c227e455c",
+    "rpc": "457c5137e88e68fec40f562fa906deb8afea42a9db2a6c3cb0afdbe500af9300",
+    "before": "d355207d564b0258248d266d1ed5c051b4d43790d87e2ee7769291f9b4c94558",
+    "proposalTime": "06:15",
+    "arms": [
+      {
+        "mode": "observe",
+        "decision": "would_hold",
+        "reason": "intent",
+        "gap": -720,
+        "rev": 6,
+        "unchanged": false,
+        "applied": true,
+        "start": "06:15",
+        "state": "confirmed",
+        "version": 2
+      },
+      {
+        "mode": "enforce",
+        "decision": "hold",
+        "reason": "intent",
+        "gap": -720,
+        "rev": 5,
+        "unchanged": true,
+        "applied": false,
+        "start": null,
+        "state": "pending",
+        "version": 1
+      }
+    ],
+    "policy": "B"
+  },
+  {
+    "type": "controlled MCP fork",
+    "source": "a9db5602c5284c5ab276ac82b75d2526",
+    "rpc": "32c611a0f1a90f8247e05db8245f8ba977ff98c7f796fdcb38eea624fbb096c7",
+    "before": "bf725d2001cb4e647d5b3e61bb89906c77ca73d2bcbebdb203009e2c9b916541",
+    "proposalTime": "18:15",
+    "arms": [
+      {
+        "mode": "observe",
+        "decision": "would_hold",
+        "reason": "intent",
+        "gap": 0,
+        "rev": 6,
+        "unchanged": false,
+        "applied": true,
+        "start": "18:15",
+        "state": "confirmed",
+        "version": 2
+      },
+      {
+        "mode": "enforce",
+        "decision": "hold",
+        "reason": "intent",
+        "gap": 0,
+        "rev": 5,
+        "unchanged": true,
+        "applied": false,
+        "start": null,
+        "state": "pending",
+        "version": 1
+      }
+    ],
+    "policy": "D"
+  }
+]

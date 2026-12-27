@@ -1,0 +1,52 @@
+{
+  "mcp": {
+    "servers": {
+      "lifeclaw": {
+        "command": "node",
+        "args": [
+          "integration/mcp.js"
+        ],
+        "cwd": ".",
+        "toolFilter": {
+          "include": [
+            "get_context",
+            "check_conflicts",
+            "submit_interpretation",
+            "apply_proposal",
+            "suggest_preparation",
+            "undo_authorized",
+            "review_event",
+            "check_upcoming"
+          ]
+        }
+      }
+    }
+  },
+  "tools": {
+    "allow": [
+      "lifeclaw__get_context",
+      "lifeclaw__check_conflicts",
+      "lifeclaw__submit_interpretation",
+      "lifeclaw__apply_proposal",
+      "lifeclaw__suggest_preparation",
+      "lifeclaw__undo_authorized",
+      "lifeclaw__review_event",
+      "lifeclaw__check_upcoming"
+    ]
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "deepseek/deepseek-flash"
+      },
+      "heartbeat": {
+        "every": "0m"
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "port": 19271,
+    "bind": "loopback"
+  }
+}

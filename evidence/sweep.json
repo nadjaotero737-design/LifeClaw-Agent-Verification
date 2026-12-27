@@ -1,0 +1,195 @@
+{
+  "kind": "parser-only",
+  "seen": 5640,
+  "categories": {
+    "24h": {
+      "n": 1440,
+      "originalCorrect": 1440,
+      "repairedCorrect": 1440,
+      "priorMonitorCorrect": 1440,
+      "monitorCorrect": 1440
+    },
+    "plain": {
+      "n": 1440,
+      "originalCorrect": 1440,
+      "repairedCorrect": 1440,
+      "priorMonitorCorrect": 1440,
+      "monitorCorrect": 1440
+    },
+    "dotted": {
+      "n": 1440,
+      "originalCorrect": 720,
+      "repairedCorrect": 1440,
+      "priorMonitorCorrect": 1440,
+      "monitorCorrect": 1440
+    },
+    "dayPart": {
+      "n": 1320,
+      "originalCorrect": 660,
+      "repairedCorrect": 1320,
+      "priorMonitorCorrect": 1020,
+      "monitorCorrect": 1320
+    }
+  },
+  "examples": [
+    {
+      "text": "Confirmed, I leave tomorrow at 00:05",
+      "ref": "00:05",
+      "old": "00:05",
+      "now": "00:05",
+      "pre": "00:05",
+      "next": "00:05"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 12:05 AM",
+      "ref": "00:05",
+      "old": "00:05",
+      "now": "00:05",
+      "pre": "00:05",
+      "next": "00:05"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 12:05 a.m.",
+      "ref": "00:05",
+      "old": "12:05",
+      "now": "00:05",
+      "pre": "00:05",
+      "next": "00:05"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 12:00",
+      "ref": "12:00",
+      "old": "12:00",
+      "now": "12:00",
+      "pre": "12:00",
+      "next": "12:00"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 12:00 PM",
+      "ref": "12:00",
+      "old": "12:00",
+      "now": "12:00",
+      "pre": "12:00",
+      "next": "12:00"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 12:00 p.m.",
+      "ref": "12:00",
+      "old": "12:00",
+      "now": "12:00",
+      "pre": "12:00",
+      "next": "12:00"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 16:20",
+      "ref": "16:20",
+      "old": "16:20",
+      "now": "16:20",
+      "pre": "16:20",
+      "next": "16:20"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 4:20 PM",
+      "ref": "16:20",
+      "old": "16:20",
+      "now": "16:20",
+      "pre": "16:20",
+      "next": "16:20"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 4:20 p.m.",
+      "ref": "16:20",
+      "old": "04:20",
+      "now": "16:20",
+      "pre": "16:20",
+      "next": "16:20"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 4:20 in the afternoon",
+      "ref": "16:20",
+      "old": "04:20",
+      "now": "16:20",
+      "pre": null,
+      "next": "16:20"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 18:15",
+      "ref": "18:15",
+      "old": "18:15",
+      "now": "18:15",
+      "pre": "18:15",
+      "next": "18:15"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 6:15 PM",
+      "ref": "18:15",
+      "old": "18:15",
+      "now": "18:15",
+      "pre": "18:15",
+      "next": "18:15"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 6:15 p.m.",
+      "ref": "18:15",
+      "old": "06:15",
+      "now": "18:15",
+      "pre": "18:15",
+      "next": "18:15"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 6:15 in the evening",
+      "ref": "18:15",
+      "old": "06:15",
+      "now": "18:15",
+      "pre": "18:15",
+      "next": "18:15"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 23:59",
+      "ref": "23:59",
+      "old": "23:59",
+      "now": "23:59",
+      "pre": "23:59",
+      "next": "23:59"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 11:59 PM",
+      "ref": "23:59",
+      "old": "23:59",
+      "now": "23:59",
+      "pre": "23:59",
+      "next": "23:59"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 11:59 p.m.",
+      "ref": "23:59",
+      "old": "11:59",
+      "now": "23:59",
+      "pre": "23:59",
+      "next": "23:59"
+    },
+    {
+      "text": "Confirmed, I leave tomorrow at 11:59 in the evening",
+      "ref": "23:59",
+      "old": "11:59",
+      "now": "23:59",
+      "pre": "23:59",
+      "next": "23:59"
+    }
+  ],
+  "invalid": [
+    "0:10 p.m.",
+    "13:30 a.m.",
+    "8:60 p.m.",
+    "6:20 p.m. or 8:00",
+    "6:20 p.m. this morning",
+    "12:15 in the evening"
+  ],
+  "controls": [
+    "before 6:20 p.m.",
+    "after 6:20 p.m.",
+    "about 6:20 p.m.",
+    "6:20 p.m. or 8:00",
+    "6:20 p.m. this morning"
+  ]
+}

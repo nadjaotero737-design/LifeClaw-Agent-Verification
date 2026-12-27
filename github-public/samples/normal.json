@@ -1,0 +1,16 @@
+[
+  {
+    "id": "file-1",
+    "ref": "synthetic-ride",
+    "at": "2026-12-20T08:30:00+01:00",
+    "speaker": "me",
+    "text": "Bike ride tomorrow 15:00–18:00 confirmed @Marseille"
+  },
+  {
+    "id": "file-2",
+    "ref": "synthetic-review",
+    "at": "2026-12-20T09:00:00+01:00",
+    "speaker": "me",
+    "text": "Dinner: shall we leave at 5 pm?"
+  }
+]
